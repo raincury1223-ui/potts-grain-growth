@@ -1,5 +1,8 @@
 # 二维 q-state Potts 模型 · 晶粒长大
 
+[![Tests](https://github.com/raincury1223-ui/potts-grain-growth/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/raincury1223-ui/potts-grain-growth/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 从随机取向的二维点阵出发，用 Metropolis 单点更新观察晶界迁移。每种颜色对应一个取向。沿上下左右可以相互到达的同色格点组成一个晶粒，跨越图像相对两边的区域也可能属于同一个晶粒。
 
 > **教学演示，参数不代表真实材料。** 温度采用约化单位，面积以格点数计。MCS 衡量更新尝试次数，不能直接换算为真实时间。
@@ -96,8 +99,10 @@ $$
 
 ## 自测与性能
 
+每次推送都会触发 [GitHub Actions](.github/workflows/tests.yml)，在 Ubuntu 和 Python 3.11 环境下自动运行全部测试及端到端性能基准。点击页首的 Tests 徽章可查看运行记录。本地可执行相同的检查。
+
 ~~~bash
-python -m unittest -v
+python -m unittest discover -s tests -v
 python benchmarks/benchmark.py
 ~~~
 
@@ -111,3 +116,7 @@ python benchmarks/benchmark.py
 ## 源码导航
 
 `main.py` 解析参数并写文件。`potts/model.py` 实现能量与更新，`potts/simulation.py` 控制步数和采样，`potts/analysis.py` 识别晶粒，`potts/visualization.py` 生成图片和动画。示例保存在 `examples/`，本地运行结果默认由 Git 忽略。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。Copyright (c) 2026 raincury1223-ui.
